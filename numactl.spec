@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	library for tuning for Non Uniform Memory Access machines
 Version:	0.6.4
-Release:        %(R="$Revision: 1.3 $"; RR="${R##: }"; echo ${RR%%?})
+Release:        %(R="$Revision: 1.12 $"; RR="${R##: }"; echo ${RR%%?})
 License:	LGPL/GPL
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
@@ -12,6 +12,7 @@ ExcludeArch: ppc64 s390 s390x
 
 Patch1:	numactl-lib.patch
 Patch2: numactl-0.6.4-ppc.patch
+Patch3: numactl-0.6.4-commonalias.patch
 
 %description
 Simple NUMA policy support. It consists of a numactl program to run
@@ -28,6 +29,9 @@ allocations with NUMA policy in applications.
 
 # Support ppc
 %patch2
+
+# Fix breakage with aliases to tentatitive common symbols.
+%patch3
 
 %build
 cd numactl-%{version}
@@ -64,6 +68,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}
 
 %changelog
+* Wed Nov 10 2004 David Woodhouse <dwmw2@redhat.com>
+- Fix build on x86_64
+
 * Thu Oct 21 2004 David Woodhouse <dwmw2@redhat.com>
 - Add PPC support
 
