@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	library for tuning for Non Uniform Memory Access machines
 Version:	0.6.4
-Release:        %(R="$Revision: 1.15 $"; RR="${R##: }"; echo ${RR%%?})
+Release:        %(R="$Revision: 1.16 $"; RR="${R##: }"; echo ${RR%%?})
 License:	LGPL/GPL
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
@@ -35,7 +35,7 @@ allocations with NUMA policy in applications.
 
 %build
 cd numactl-%{version}
-make CFLAGS="$RPM_OPT_FLAGS -I. -fPIC -D_FORTIFY_SOURCE=2"
+make CFLAGS="$RPM_OPT_FLAGS -I. -fPIC"
 
 %install
 rm -rf $RPM_BUILD_ROOT
