@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	library for tuning for Non Uniform Memory Access machines
 Version:	0.6.4
-Release:        %(R="$Revision: 1.12 $"; RR="${R##: }"; echo ${RR%%?})
+Release:        %(R="$Revision: 1.13 $"; RR="${R##: }"; echo ${RR%%?})
 License:	LGPL/GPL
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
@@ -85,3 +85,4 @@ rm -rf $RPM_BUILD_ROOT
 
 * Sat Jun 05 2004 Arjan van de Ven <arjanv@redhat.com>
 - initial packaging
+
