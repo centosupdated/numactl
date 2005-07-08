@@ -1,12 +1,13 @@
 Name:		numactl
 Summary:	library for tuning for Non Uniform Memory Access machines
 Version:	0.6.4
-Release:        %(R="$Revision: 1.18 $"; RR="${R##: }"; echo ${RR%%?})
+Release:        %(R="$Revision: 1.19 $"; RR="${R##: }"; echo ${RR%%?})
 License:	LGPL/GPL
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
 Source0: 	ftp://ftp.suse.com/pub/people/ak/numa/numactl-%{version}.tar.gz 
 Buildroot:	%{_tmppath}/%{name}-buildroot
+BuildPreReq: filesystem
 
 ExcludeArch: ppc64 s390 s390x
 
