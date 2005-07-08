@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	library for tuning for Non Uniform Memory Access machines
 Version:	0.6.4
-Release:        %(R="$Revision: 1.17 $"; RR="${R##: }"; echo ${RR%%?})
+Release:        %(R="$Revision: 1.18 $"; RR="${R##: }"; echo ${RR%%?})
 License:	LGPL/GPL
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
@@ -42,9 +42,6 @@ rm -rf $RPM_BUILD_ROOT
 mkdir -p $RPM_BUILD_ROOT%{_bindir}
 mkdir -p $RPM_BUILD_ROOT%{_libdir}
 mkdir -p $RPM_BUILD_ROOT%{_includedir}
-mkdir -p $RPM_BUILD_ROOT%{_mandir}/man2
-mkdir -p $RPM_BUILD_ROOT%{_mandir}/man3
-mkdir -p $RPM_BUILD_ROOT%{_mandir}/man8
 
 cd numactl-%{version}
 make prefix=$RPM_BUILD_ROOT/usr libdir=$RPM_BUILD_ROOT/%{_libdir} install
@@ -65,9 +62,11 @@ rm -rf $RPM_BUILD_ROOT
 %{_bindir}/numademo
 %{_bindir}/numastat
 %{_bindir}/memhog
-%{_mandir}
 
 %changelog
+* Thu Jul  7 2005 Dave Jones <davej@redhat.com>
+- numactl doesn't own the manpage dirs. (#161547)
+
 * Tue Mar  1 2005 Dave Jones <davej@redhat.com>
 - Rebuild for gcc4
 
