@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	library for tuning for Non Uniform Memory Access machines
 Version:	0.6.4
-Release:        %(R="$Revision: 1.21 $"; RR="${R##: }"; echo ${RR%%?})
+Release:        %(R="$Revision: 1.22 $"; RR="${R##: }"; echo ${RR%%?})
 License:	LGPL/GPL
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
@@ -61,6 +61,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/numa.h
 %{_includedir}/numaif.h
 %{_libdir}/libnuma.so.1
+%{_libdir}/libnuma.so
 %{_bindir}/numactl
 %{_bindir}/numademo
 %{_bindir}/numastat
