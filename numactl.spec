@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	library for tuning for Non Uniform Memory Access machines
 Version:	0.6.4
-Release:        %(R="$Revision: 1.22 $"; RR="${R##: }"; echo ${RR%%?})
+Release: %(R="$Revision: 1.23 $"; RR="${R##: }"; echo ${RR%%?}).1
 License:	LGPL/GPL
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
@@ -71,6 +71,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man8/*.8*
 
 %changelog
+* Fri Dec 09 2005 Jesse Keating <jkeating@redhat.com>
+- rebuilt
+
 * Thu Jul  7 2005 Dave Jones <davej@redhat.com>
 - numactl doesn't own the manpage dirs. (#161547)
 
