@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	library for tuning for Non Uniform Memory Access machines
 Version:	0.9.8
-Release: %(R="$Revision: 1.31 $"; RR="${R##: }"; echo ${RR%%?})
+Release: %(R="$Revision: 1.32 $"; RR="${R##: }"; echo ${RR%%?})
 License:	LGPL/GPL
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
@@ -10,11 +10,7 @@ Buildroot:	%{_tmppath}/%{name}-buildroot
 
 ExcludeArch: s390 s390x
 
-Patch1:	numactl-lib.patch
-Patch2: numactl-0.6.4-ppc.patch
-Patch3: numactl-0.6.4-commonalias.patch
-Patch4: numactl-64bit-overruns.patch
-Patch5: numactl-64bit-cpu-mask.patch
+Patch1: numactl-node-cpubind.patch
 
 %description
 Simple NUMA policy support. It consists of a numactl program to run
@@ -23,6 +19,7 @@ allocations with NUMA policy in applications.
 
 %prep
 %setup -q -c -a 0
+%patch1
 
 %build
 cd numactl-%{version}
@@ -63,6 +60,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man8/*.8*
 
 %changelog
+* Tue Aug 15 2006 Neil Horman <nhorman@redhat.com> - 0.9.8-1.32
+- add patch for broken cpu/nodebind output (bz 201906)
+
 * Wed Jul 12 2006 Jesse Keating <jkeating@redhat.com> - 0.9.8-1.31
 - rebuild
 
