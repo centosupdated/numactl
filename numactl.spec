@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	library for tuning for Non Uniform Memory Access machines
 Version:	0.9.8
-Release: %(R="$Revision: 1.34 $"; RR="${R##: }"; echo ${RR%%?})
+Release: %(R="$Revision: 1.35 $"; RR="${R##: }"; echo ${RR%%?})
 License:	LGPL/GPL
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
@@ -11,6 +11,7 @@ Buildroot:	%{_tmppath}/%{name}-buildroot
 ExcludeArch: s390 s390x
 
 Patch1: numactl-node-cpubind.patch
+Patch2: numactl-parse_bitmap_nodebind.patch
 
 %description
 Simple NUMA policy support. It consists of a numactl program to run
@@ -29,6 +30,7 @@ Provides development headers for numa library calls
 %prep
 %setup -q -c -a 0
 %patch1
+%patch2 -p1
 
 %build
 cd numactl-%{version}
@@ -72,6 +74,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Thu Sep 21 2006 Neil Horman <nhorman@redhat.com> - 0.9.8-1.36
+- adding nodebind patch for bz 207404
+
 * Fri Aug 25 2006 Neil Horman <nhorman@redhat.com> - 0.9.8-1.35
 - moving over libnuma.so to -devel package as well
 
