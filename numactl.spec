@@ -73,7 +73,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
-* Fri Ayg 03 2007 Neil Horman <nhorman@redhat.com> - 0.9.8-3%{dist}
+* Fri Aug 03 2007 Neil Horman <nhorman@redhat.com> - 0.9.8-3%{dist}
 - fixing up merge review (bz 226207)
 
 * Fri Jan 12 2007 Neil Horman <nhorman@redhat.com> - 0.9.8-2%{dist}
