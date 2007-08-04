@@ -27,12 +27,11 @@ Requires: %{name} = %{version}-%{release}
 Provides development headers for numa library calls
 
 %prep
-%setup -q -c -a 0
-%patch1
-%patch2 -p1
+%setup -q 
+%patch1 -p1
+%patch2 -p2
 
 %build
-cd numactl-%{version}
 make CFLAGS="$RPM_OPT_FLAGS -I. -fPIC"
 
 %install
@@ -44,7 +43,6 @@ mkdir -p $RPM_BUILD_ROOT%{_mandir}/man3
 mkdir -p $RPM_BUILD_ROOT%{_mandir}/man5
 mkdir -p $RPM_BUILD_ROOT%{_mandir}/man8
 
-cd numactl-%{version}
 make prefix=$RPM_BUILD_ROOT/usr libdir=$RPM_BUILD_ROOT/%{_libdir} install
 
 %clean
