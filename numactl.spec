@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	0.9.8
-Release:	3%{dist} 
+Release:	4%{dist} 
 License:	LGPLv2/GPLv2
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
@@ -71,6 +71,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* tue Aug 07 2007 Neil Horman <nhorman@redhat.com> - 0.9.8-4
+- Fixing some remaining merge review issues (bz 226207)
+
 * Fri Aug 03 2007 Neil Horman <nhorman@redhat.com> - 0.9.8-3
 - fixing up merge review (bz 226207)
 
