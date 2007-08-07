@@ -71,7 +71,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
-* tue Aug 07 2007 Neil Horman <nhorman@redhat.com> - 0.9.8-4
+* Tue Aug 07 2007 Neil Horman <nhorman@redhat.com> - 0.9.8-4
 - Fixing some remaining merge review issues (bz 226207)
 
 * Fri Aug 03 2007 Neil Horman <nhorman@redhat.com> - 0.9.8-3
