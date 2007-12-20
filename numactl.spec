@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	1.0.2
-Release:	1%{dist} 
+Release:	2%{dist} 
 License:	LGPLv2/GPLv2
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
@@ -9,6 +9,7 @@ Source0: 	ftp://ftp.suse.com/pub/people/ak/numa/numactl-%{version}.tar.gz
 Buildroot:	%{_tmppath}/%{name}-buildroot
 
 ExcludeArch: s390 s390x
+Patch0: numactl-1.0.2-get_mempolicy-const.patch
 
 
 %description
@@ -26,6 +27,7 @@ Provides development headers for numa library calls
 
 %prep
 %setup -q 
+%patch0 -p1
 
 %build
 make CFLAGS="$RPM_OPT_FLAGS -I. -fPIC"
@@ -67,6 +69,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Thu Dec 20 2007 Neil Horman <nhorman@redhat.com> - 1.0.2-1
+- Update numactl to fix get_mempolicy signature (bz 418551)
+
 * Fri Dec 14 2007 Neil Horman <nhorman@redhat.com> - 1.0.2-1
 - Update numactl to latest version (bz 425281)
 
