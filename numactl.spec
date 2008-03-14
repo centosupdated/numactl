@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	1.0.2
-Release:	3%{dist} 
+Release:	4%{dist} 
 License:	LGPLv2/GPLv2
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
@@ -10,7 +10,7 @@ Buildroot:	%{_tmppath}/%{name}-buildroot
 
 ExcludeArch: s390 s390x
 Patch0: numactl-1.0.2-get_mempolicy-const.patch
-
+Patch1: numactl-1.0.2-alpha-syscall.patch
 
 %description
 Simple NUMA policy support. It consists of a numactl program to run
@@ -69,6 +69,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Fri Mar 14 2008 Neil Horman <nhorman@redhat.com> - 1.0.2-4
+- Add alpha syscalls (bz 396361)
+
 * Tue Feb 19 2008 Fedora Release Engineering <rel-eng@fedoraproject.org> - 1.0.2-3
 - Autorebuild for GCC 4.3
 
