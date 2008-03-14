@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	1.0.2
-Release:	4%{dist} 
+Release:	5%{dist} 
 License:	LGPLv2/GPLv2
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
@@ -28,6 +28,7 @@ Provides development headers for numa library calls
 %prep
 %setup -q 
 %patch0 -p1
+%patch1 -p1
 
 %build
 make CFLAGS="$RPM_OPT_FLAGS -I. -fPIC"
@@ -69,6 +70,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Fri Mar 14 2008 Neil Horman <nhorman@redhat.com> - 1.0.2-5
+- Fixing spec file to actually apply alpha patch :)
+
 * Fri Mar 14 2008 Neil Horman <nhorman@redhat.com> - 1.0.2-4
 - Add alpha syscalls (bz 396361)
 
