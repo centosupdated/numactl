@@ -1,8 +1,8 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	2.0.0
-Release:	1%{dist} 
-License:	LGPLv2/GPLv2
+Release:	2%{dist} 
+License:	LGPLv2 and GPLv2
 Group: 		System Environment/Base
 URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
 Source0: 	ftp://ftp.suse.com/pub/people/ak/numa/numactl-%{version}.tar.gz 
@@ -68,6 +68,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Mon Aug 11 2008 Tom "spot" Callaway <tcallawa@redhat.com> - 2.0.0-2
+- fix license tag
+
 * Thu May 08 2008 Neil Horman <nhorman@redhat.com> - 2.0.0-1
 - Move to numactl 2.0.0
 
