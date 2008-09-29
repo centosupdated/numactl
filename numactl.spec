@@ -1,12 +1,14 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	2.0.2
-Release:	1%{dist} 
+Release:	2%{dist} 
 License:	LGPLv2/GPLv2
 Group: 		System Environment/Base
 URL:		ftp://oss.sgi.com/www/projects/libnuma/download
 Source0: 	ftp://oss.sgi.com/www/projects/libnuma/download/numactl-%{version}.tar.gz 
 Buildroot:	%{_tmppath}/%{name}-buildroot
+
+Patch0: numactl-2.0.2-clearcache-fix.patch
 
 ExcludeArch: s390 s390x
 
@@ -25,6 +27,7 @@ Provides development headers for numa library calls
 
 %prep
 %setup -q 
+%patch0 -p1
 
 %build
 make CFLAGS="$RPM_OPT_FLAGS -I. -fPIC"
@@ -69,6 +72,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Mon Sep 29 2008 Neil Horman <nhorman@redhat.com> - 2.0.2-2
+- Fix build break due to register selection in asm
+
 * Mon Sep 29 2008 Neil Horman <nhorman@redhat.com> - 2.0.2-1
 - Update rawhide to version 2.0.2 of numactl
 
