@@ -1,11 +1,11 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
-Version:	2.0.0
-Release:	2%{dist} 
-License:	LGPLv2 and GPLv2
+Version:	2.0.2
+Release:	1%{dist} 
+License:	LGPLv2/GPLv2
 Group: 		System Environment/Base
-URL: 		ftp://ftp.suse.com/pub/people/ak/numa/
-Source0: 	ftp://ftp.suse.com/pub/people/ak/numa/numactl-%{version}.tar.gz 
+URL:		ftp://oss.sgi.com/www/projects/libnuma/download
+Source0: 	ftp://oss.sgi.com/www/projects/libnuma/download/numactl-%{version}.tar.gz 
 Buildroot:	%{_tmppath}/%{name}-buildroot
 
 ExcludeArch: s390 s390x
@@ -54,25 +54,23 @@ rm -rf $RPM_BUILD_ROOT
 %{_bindir}/numademo
 %{_bindir}/numastat
 %{_bindir}/memhog
-%{_bindir}/migratepages
 %{_bindir}/migspeed
+%{_bindir}/migratepages
 %{_mandir}/man5/*.5*
 %{_mandir}/man8/*.8*
 
 %files devel
 %defattr(-,root,root,-)
 %{_libdir}/libnuma.so
+%{_libdir}/libnuma.a
 %{_includedir}/numa.h
 %{_includedir}/numaif.h
 %{_includedir}/numacompat1.h
 %{_mandir}/man3/*.3*
 
 %changelog
-* Mon Aug 11 2008 Tom "spot" Callaway <tcallawa@redhat.com> - 2.0.0-2
-- fix license tag
-
-* Thu May 08 2008 Neil Horman <nhorman@redhat.com> - 2.0.0-1
-- Move to numactl 2.0.0
+* Mon Sep 29 2008 Neil Horman <nhorman@redhat.com> - 2.0.2-1
+- Update rawhide to version 2.0.2 of numactl
 
 * Fri Apr 25 2008 Neil Horman <nhorman@redhat.com> - 1.0.2-6
 - Fix buffer size passing and arg sanity check for physcpubind (bz 442521)
