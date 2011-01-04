@@ -1,6 +1,6 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
-Version:	2.0.5
+Version:	2.0.6
 Release:	1%{dist} 
 License:	LGPLv2/GPLv2
 Group: 		System Environment/Base
@@ -69,6 +69,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Tue Jan 04 2011 Neil Horman <nhorman@redhat.com> - 2.0.6-1
+- Update to latest upstream stable version (bz 666379)
+
 * Mon Oct 18 2010 Neil Horman <nhorman@redhat.com> - 2.0.5-1
 - Update to latest stable upstream source
 
