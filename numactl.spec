@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
-Version:	2.0.6
-Release:	2%{dist} 
+Version:	2.0.7
+Release:	1%{dist} 
 License:	LGPLv2/GPLv2
 Group: 		System Environment/Base
 URL:		ftp://oss.sgi.com/www/projects/libnuma/download
@@ -9,7 +9,6 @@ Source0:	ftp://oss.sgi.com/www/projects/libnuma/download/numactl-%{version}.tar.
 Buildroot:	%{_tmppath}/%{name}-buildroot
 
 Patch1: numactl-2.0.3-rc3-no-nodes-warning.patch
-Patch2: numactl-2.0.6-manpages.patch
 
 ExcludeArch: s390 s390x
 
@@ -29,7 +28,6 @@ Provides development headers for numa library calls
 %prep
 %setup -q -n %{name}-%{version}
 %patch1 -p1
-%patch2 -p1
 
 %build
 make CFLAGS="$RPM_OPT_FLAGS -I."
@@ -71,6 +69,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Fri Apr 15 2011 Anton Arapov <anton@redhat.com> - 2.0.7-1
+- Update to latest upstream stable version (bz 696703)
+
 * Tue Mar 22 2011 Anton Arapov <anton@redhat.com> - 2.0.6-2
 - Better manpages (bz 673613)
 
