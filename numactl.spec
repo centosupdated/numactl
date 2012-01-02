@@ -9,6 +9,7 @@ Source0:	ftp://oss.sgi.com/www/projects/libnuma/download/numactl-%{version}.tar.
 Buildroot:	%{_tmppath}/%{name}-buildroot
 
 Patch1: numactl-2.0.3-rc3-no-nodes-warning.patch
+Patch2: numactl-2.0.7-manpages.patch
 
 ExcludeArch: s390 s390x %{arm}
 
@@ -28,6 +29,7 @@ Provides development headers for numa library calls
 %prep
 %setup -q -n %{name}-%{version}
 %patch1 -p1
+%patch2 -p1
 
 %build
 make CFLAGS="$RPM_OPT_FLAGS -I."
@@ -69,6 +71,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Mon Jan 01 2012 Anton Arapov <anton@redhat.com> - 2.0.7-3
+- Include missing manpages
+
 * Sat Jun 18 2011 Peter Robinson <pbrobinson@gmail.com> - 2.0.7-2
 - Exclude ARM platforms
 
