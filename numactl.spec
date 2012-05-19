@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	2.0.7
-Release:	5%{dist} 
+Release:	6%{dist} 
 License:	LGPLv2/GPLv2
 Group:		System Environment/Base
 URL:		ftp://oss.sgi.com/www/projects/libnuma/download
@@ -10,6 +10,8 @@ Buildroot:	%{_tmppath}/%{name}-buildroot
 
 Patch1: numactl-2.0.3-rc3-no-nodes-warning.patch
 Patch2: numactl-2.0.7-manpages.patch
+Patch3: numactl-2.0.7-numademo-alloc.patch
+Patch4: numactl-2.0.7-numademo-msize-check.patch
 
 ExcludeArch: s390 s390x %{arm}
 
@@ -49,6 +51,8 @@ do not reference it or depend on it in any way.
 %setup -q -n %{name}-%{version}
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
 %build
 make CFLAGS="$RPM_OPT_FLAGS -I."
@@ -95,6 +99,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Sat May 19 2012 Petr Holasek <pholasek@redhat.com> - 2.0.7-6
+- numademo segfault fix (bz823125, bz823127)
+
 * Sun Apr 15 2012 Petr Holasek <pholasek@redhat.com> - 2.0.7-5
 - Library splitted out of numactl package to numactl-libs
 
