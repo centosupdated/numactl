@@ -1,17 +1,12 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
-Version:	2.0.7
-Release:	7%{dist} 
+Version:	2.0.8
+Release:	1%{dist}
 License:	LGPLv2/GPLv2
 Group:		System Environment/Base
 URL:		ftp://oss.sgi.com/www/projects/libnuma/download
 Source0:	ftp://oss.sgi.com/www/projects/libnuma/download/numactl-%{version}.tar.gz
 Buildroot:	%{_tmppath}/%{name}-buildroot
-
-Patch1: numactl-2.0.3-rc3-no-nodes-warning.patch
-Patch2: numactl-2.0.7-manpages.patch
-Patch3: numactl-2.0.7-numademo-alloc.patch
-Patch4: numactl-2.0.7-numademo-msize-check.patch
 
 ExcludeArch: s390 s390x %{arm}
 
@@ -35,24 +30,8 @@ Requires: %{name}-libs = %{version}-%{release}
 %description devel
 Provides development headers for numa library calls
 
-%package compat
-Summary: Library for tuning for Non Uniform Memory Access machines
-Obsoletes: numactl < 2.0.7-5
-
-Requires:  numactl = 2.0.7-5
-Requires:  numactl-libs = 2.0.7-5
-
-%description compat
-This package only exists to help transition numactl users to the new
-package split. It will be removed after one distribution release cycle, please
-do not reference it or depend on it in any way.
-
 %prep
 %setup -q -n %{name}-%{version}
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
 
 %build
 make CFLAGS="$RPM_OPT_FLAGS -I."
@@ -99,6 +78,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Fri Oct 26 2012 Petr Holasek <pholasek@redhat.com> - 2.0.8-1
+- Rebased to version 2.0.8
+
 * Fri Jul 20 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.0.7-7
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_18_Mass_Rebuild
 
