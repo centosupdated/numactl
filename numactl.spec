@@ -85,6 +85,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Fri Aug 02 2013 Karsten Hopp <karsten@redhat.com> 2.0.8-4
+- rebuild in F20 to fix some dependency issues on PPC
+
 * Thu Feb 14 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.0.8-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
 
@@ -109,7 +112,7 @@ rm -rf $RPM_BUILD_ROOT
 * Fri Jan 13 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.0.7-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_17_Mass_Rebuild
 
-* Mon Jan 01 2012 Anton Arapov <anton@redhat.com> - 2.0.7-3
+* Mon Jan 02 2012 Anton Arapov <anton@redhat.com> - 2.0.7-3
 - Include missing manpages
 
 * Sat Jun 18 2011 Peter Robinson <pbrobinson@gmail.com> - 2.0.7-2
