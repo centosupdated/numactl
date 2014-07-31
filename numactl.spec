@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	2.0.9
-Release:	1%{dist}
+Release:	2%{dist}
 # libnuma is LGPLv2 and GPLv2
 # numactl binaries are GPLv2 only
 License:	GPLv2
@@ -11,6 +11,8 @@ Source0:	ftp://oss.sgi.com/www/projects/libnuma/download/numactl-%{version}.tar.
 Buildroot:	%{_tmppath}/%{name}-buildroot
 
 ExcludeArch: s390 s390x %{arm}
+
+Patch1: numactl-2.0.9-hw-check-segfault.patch
 
 %description
 Simple NUMA policy support. It consists of a numactl program to run
@@ -37,6 +39,7 @@ Provides development headers for numa library calls
 
 %prep
 %setup -q -n %{name}-%{version}
+%patch1 -p1
 
 %build
 make clean
@@ -85,6 +88,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Thu Jul 31 2014 Petr Holasek <pholasek@redhat.com> 2.0.9-2
+- fixed segfault on non-NUMA systems (bz1080421)
+
 * Wed Oct 09 2013 Petr Holasek <pholasek@redhat.com> 2.0.9-1
 - rebased to version 2.0.9
 
