@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
-Version:	2.0.9
-Release:	4%{dist}
+Version:	2.0.10
+Release:	1%{dist}
 # libnuma is LGPLv2 and GPLv2
 # numactl binaries are GPLv2 only
 License:	GPLv2
@@ -11,8 +11,6 @@ Source0:	ftp://oss.sgi.com/www/projects/libnuma/download/numactl-%{version}.tar.
 Buildroot:	%{_tmppath}/%{name}-buildroot
 
 ExcludeArch: s390 s390x %{arm}
-
-Patch1: numactl-2.0.9-hw-check-segfault.patch
 
 %description
 Simple NUMA policy support. It consists of a numactl program to run
@@ -39,7 +37,6 @@ Provides development headers for numa library calls
 
 %prep
 %setup -q -n %{name}-%{version}
-%patch1 -p1
 
 %build
 make clean
@@ -88,6 +85,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Wed Oct 08 2014 Petr Holasek <pholasek@redhat.com> 2.0.10-1
+- Rebased to version 2.0.10 (bz1150511)
+
 * Sun Aug 17 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.0.9-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
 
