@@ -69,7 +69,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_bindir}/migspeed
 %{_bindir}/migratepages
 %{_mandir}/man8/*.8*
-%{_mandir}/man2/*.2*
 
 %files libs
 %defattr(-,root,root,-)
@@ -87,6 +86,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Mon Oct 13 2014 Petr Holasek <pholasek@redhat.com> 2.0.10-2
+- Fixing package conflict with man-pages (bz1151552)
+
 * Wed Oct 08 2014 Petr Holasek <pholasek@redhat.com> 2.0.10-1
 - Rebased to version 2.0.10 (bz1150511)
 
