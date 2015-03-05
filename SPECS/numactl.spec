@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	2.0.9
-Release:	2%{dist}
+Release:	4%{?dist}
 # libnuma is LGPLv2 and GPLv2
 # numactl binaries are GPLv2 only
 License:	GPLv2
@@ -13,6 +13,8 @@ Buildroot:	%{_tmppath}/%{name}-buildroot
 ExcludeArch: s390 s390x %{arm}
 
 Patch1: numactl-2.0.8-localalloc-man.patch
+Patch2: numactl-2.0.9-hw-detect-segfault.patch
+Patch3: numactl-2.0.9-mpol-bind-preferred.patch
 
 %description
 Simple NUMA policy support. It consists of a numactl program to run
@@ -40,6 +42,8 @@ Provides development headers for numa library calls
 %prep
 %setup -q -n %{name}-%{version}
 %patch1 -p1
+%patch2 -p1
+%patch3 -p1
 
 %build
 make clean
@@ -88,6 +92,13 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Mon Nov 10 2014 Petr Holasek <pholasek@redhat.com> - 2.0.9-4
+- Fixed missing question mark in dist macro
+
+* Thu Jul 31 2014 Petr Holasek <pholasek@redhat.com> - 2.0.9-3
+- Fixed hw detect segfault (bz1061874)
+- Fixed printing of preferred node for MPOL_BIND (bz1119887)
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.0.9-2
 - Mass rebuild 2013-12-27
 
@@ -125,7 +136,7 @@ rm -rf $RPM_BUILD_ROOT
 * Fri Jan 13 2012 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.0.7-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_17_Mass_Rebuild
 
-* Mon Jan 01 2012 Anton Arapov <anton@redhat.com> - 2.0.7-3
+* Sun Jan 01 2012 Anton Arapov <anton@redhat.com> - 2.0.7-3
 - Include missing manpages
 
 * Sat Jun 18 2011 Peter Robinson <pbrobinson@gmail.com> - 2.0.7-2
