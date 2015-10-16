@@ -60,7 +60,6 @@ rm -rf $RPM_BUILD_ROOT
 %postun libs -p /sbin/ldconfig
 
 %files
-%defattr(-,root,root,-)
 %doc README
 %{_bindir}/numactl
 %{_bindir}/numademo
@@ -72,12 +71,10 @@ rm -rf $RPM_BUILD_ROOT
 %exclude %{_mandir}/man2/*.2*
 
 %files libs
-%defattr(-,root,root,-)
 %{_libdir}/libnuma.so.1.0.0
 %{_libdir}/libnuma.so.1
 
 %files devel
-%defattr(-,root,root,-)
 %{_libdir}/libnuma.so
 %exclude %{_libdir}/libnuma.a
 %exclude %{_libdir}/libnuma.la
