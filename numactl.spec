@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	2.0.11
-Release:	2%{dist}
+Release:	3%{dist}
 # libnuma is LGPLv2 and GPLv2
 # numactl binaries are GPLv2 only
 License:	GPLv2
@@ -11,7 +11,7 @@ Source0:	ftp://oss.sgi.com/www/projects/libnuma/download/numactl-%{version}.tar.
 Buildroot:	%{_tmppath}/%{name}-buildroot
 BuildRequires:	libtool automake autoconf
 
-ExcludeArch: s390 s390x %{arm}
+ExcludeArch: s390 %{arm}
 
 %description
 Simple NUMA policy support. It consists of a numactl program to run
@@ -83,6 +83,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Mon Feb 06 2017 Petr Holasek <holasekp@gmail.com> - 2.0.11-3
+- s390x arch enabled (bz1419064)
+
 * Thu Feb 04 2016 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.11-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
 
