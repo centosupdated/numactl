@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	2.0.11
-Release:	6%{dist}
+Release:	7%{dist}
 # libnuma is LGPLv2 and GPLv2
 # numactl binaries are GPLv2 only
 License:	GPLv2
@@ -83,6 +83,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Fri Feb 09 2018 Igor Gnatenko <ignatenkobrain@fedoraproject.org> - 2.0.11-7
+- Escape macros in %%changelog
+
 * Thu Feb 08 2018 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.11-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
@@ -229,7 +232,7 @@ rm -rf $RPM_BUILD_ROOT
 
 * Fri Jan 12 2007 Neil Horman <nhorman@redhat.com> - 0.9.8-2
 - Properly fixed bz 221982
-- Updated revision string to include %{dist}
+- Updated revision string to include %%{dist}
 
 * Thu Jan 11 2007 Neil Horman <nhorman@redhat.com> - 0.9.8-1.38
 - Fixed -devel to depend on base package so libnuma.so resolves
