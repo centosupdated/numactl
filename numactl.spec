@@ -1,17 +1,26 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	2.0.11
-Release:	8%{dist}
+Release:	9%{dist}
 # libnuma is LGPLv2 and GPLv2
 # numactl binaries are GPLv2 only
 License:	GPLv2
 Group:		System Environment/Base
 URL:		ftp://oss.sgi.com/www/projects/libnuma/download
 Source0:	ftp://oss.sgi.com/www/projects/libnuma/download/numactl-%{version}.tar.gz
-Buildroot:	%{_tmppath}/%{name}-buildroot
+
+# Later config.{guess,sub} which know about the riscv64 architecture.
+# These can be removed as soon as upstream update their copies.
+Source1:        config.guess
+Source2:        config.sub
+
 BuildRequires:	libtool automake autoconf
 
 ExcludeArch: s390 %{arm}
+
+# Fix major/minor macros on glibc 2.27.
+# Upstream commit 25691a084a2012a339395ade567dbae814e237e9.
+Patch1:         0001-include-sys-sysmacros.h-for-major-minor.patch
 
 %description
 Simple NUMA policy support. It consists of a numactl program to run
@@ -38,6 +47,8 @@ Provides development headers for numa library calls
 
 %prep
 %setup -q -n %{name}-%{version}
+%patch1 -p1
+cp %{SOURCE1} %{SOURCE2} build-aux/
 
 %build
 %configure --prefix=/usr --libdir=%{_libdir}
@@ -80,6 +91,11 @@ make DESTDIR=$RPM_BUILD_ROOT install
 %{_mandir}/man3/*.3*
 
 %changelog
+* Sat Mar 24 2018 Richard W.M. Jones <rjones@redhat.com> - 2.0.11-9%{dist}
+- Fix major/minor macros on glibc 2.27.
+- Update config.{guess,sub} with versions which understand riscv64.
+- Remove obsolete Buildroot tag.
+
 * Sat Feb 24 2018 Florian Weimer <fweimer@redhat.com> - 2.0.11-8%{dist}
 - Use LDFLAGS from redhat-rpm-config
 
