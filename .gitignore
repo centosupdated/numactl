@@ -1,10 +1,3 @@
-numactl-2.0.2.tar.gz
-numactl-2.0.3-rc3.tar.gz
-numactl-2.0.3.tar.gz
-/numactl-2.0.5.tar.gz
-/numactl-2.0.6.tar.gz
-/numactl-2.0.7.tar.gz
-/numactl-2.0.8.tar.gz
-/numactl-2.0.9.tar.gz
-/numactl-2.0.10.tar.gz
-/numactl-2.0.11.tar.gz
+/numactl-[2-9]*
+/.build-[2-9]*.log
+/x86_64/
