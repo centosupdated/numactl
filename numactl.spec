@@ -53,11 +53,8 @@ rm -rf $RPM_BUILD_ROOT
 
 make DESTDIR=$RPM_BUILD_ROOT install
 
-%post -p /sbin/ldconfig
-%post libs -p /sbin/ldconfig
-
-%postun -p /sbin/ldconfig
-%postun libs -p /sbin/ldconfig
+%ldconfig_scriptlets
+%ldconfig_scriptlets libs
 
 %files
 %doc README.md
