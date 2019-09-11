@@ -6,7 +6,7 @@ Release:	6%{dist}
 # numactl binaries are GPLv2 only
 License:	GPLv2
 URL:		https://github.com/numactl/numactl
-Source0:	https://github.com/numactl/numactl/releases/download/v2.0.12/numactl-2.0.12.tar.gz
+Source0:	%{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires:	libtool automake autoconf
 
