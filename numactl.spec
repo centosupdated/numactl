@@ -89,6 +89,8 @@ make DESTDIR=$RPM_BUILD_ROOT install
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
 
 * Wed Jul 01 2020 Jeff Law <law@redhat.com> - 2.0.12-5
+- Disable LTO
+
 * Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.12-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
 
