@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
-Version:	2.0.12
-Release:	6%{dist}
+Version:	2.0.14
+Release:	1%{dist}
 # libnuma is LGPLv2 and GPLv2
 # numactl binaries are GPLv2 only
 License:	GPLv2
@@ -37,12 +37,6 @@ Provides development headers for numa library calls
 %autosetup
 
 %build
-# This package fails to build with LTO due to undefined symbols.  LTO
-# was disabled in OpenSuSE as well, but with no real explanation why
-# beyond the undefined symbols.  It really shold be investigated further.
-# Disable LTO
-%define _lto_cflags %{nil}
-
 %configure --prefix=/usr --libdir=%{_libdir}
 # Using recipe to fix rpaths, from here:
 # https://fedoraproject.org/wiki/RPath_Packaging_Draft#Removing_Rpath
@@ -83,6 +77,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Thu Sep 17 2020 Filipe Brandenburger <filbranden@gmail.com> - 2.0.14-1
+- Upgrade to 2.0.14
+- Re-enabled LTO, now that upstream has been fixed to support it.
+
 * Tue Jul 28 2020 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.12-6
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
 
