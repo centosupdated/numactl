@@ -34,7 +34,7 @@ License: LGPLv2 and GPLv2
 Provides development headers for numa library calls
 
 %prep
-%setup -q -n %{name}-%{version}
+%autosetup
 
 %build
 # This package fails to build with LTO due to undefined symbols.  LTO
