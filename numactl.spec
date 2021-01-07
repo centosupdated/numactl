@@ -8,6 +8,7 @@ License:	GPLv2
 URL:		https://github.com/numactl/numactl
 Source0:	%{url}/releases/download/v%{version}/%{name}-%{version}.tar.gz
 
+BuildRequires: make
 BuildRequires:	libtool automake autoconf
 
 ExcludeArch: s390 %{arm}
