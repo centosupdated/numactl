@@ -1,7 +1,7 @@
 Name:		numactl
 Summary:	Library for tuning for Non Uniform Memory Access machines
 Version:	2.0.14
-Release:	8%{dist}
+Release:	9%{dist}
 # libnuma is LGPLv2 and GPLv2
 # numactl binaries are GPLv2 only
 License:	GPLv2
@@ -113,6 +113,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*.3*
 
 %changelog
+* Wed Nov 23 2022 Pingfan Liu <piliu@redhat.com> - 2.0.14-9
+- Dummy release to get s390x binary in errata
+
 * Tue Jan  4 2022 Pingfan Liu <piliu@redhat.com> - 2.0.14-8
 - For GA release
 
